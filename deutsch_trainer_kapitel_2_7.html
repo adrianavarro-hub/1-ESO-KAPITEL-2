@@ -1,0 +1,1282 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deutsch Trainer - Kapitel 2 & 7 | Juegos Interactivos</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f0f4ff 0%, #e0e7ff 100%);
+            min-height: 100vh;
+        }
+        /* Animaciones suaves */
+        .fade-in {
+            animation: fadeIn 0.25s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .shake {
+            animation: shake 0.35s ease-in-out;
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-6px); }
+            75% { transform: translateX(6px); }
+        }
+        .pop {
+            animation: pop 0.25s ease-out;
+        }
+        @keyframes pop {
+            0% { transform: scale(0.95); }
+            50% { transform: scale(1.04); }
+            100% { transform: scale(1); }
+        }
+        /* Ocultar scrollbar en pestañas móviles */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="text-slate-800 antialiased flex flex-col">
+
+    <!-- Header / Barra de navegación superior -->
+    <header class="bg-white/90 backdrop-blur-md border-b border-indigo-100 sticky top-0 z-30 shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <!-- Logo y título -->
+            <button onclick="switchTab('home')" class="flex items-center gap-3 text-left group focus:outline-none">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-blue-500 text-white flex items-center justify-center font-extrabold text-lg shadow-md group-hover:scale-105 transition-transform">
+                    DE
+                </div>
+                <div>
+                    <h1 class="font-extrabold text-slate-900 leading-tight text-base sm:text-lg">Deutsch Trainer</h1>
+                    <p class="text-xs text-slate-500 font-medium">Kapitel 2 / 7 · Hast du etwas Zeit für mich?</p>
+                </div>
+            </button>
+
+            <!-- Contadores globales (Puntuación y Racha) + Reinicio -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <div class="flex items-center gap-1.5 bg-indigo-50 text-indigo-700 px-3 py-1.5 rounded-full text-sm font-bold border border-indigo-100" title="Puntuación total">
+                    <span>⭐</span>
+                    <span id="global-score">0</span>
+                    <span class="hidden sm:inline text-xs font-semibold text-indigo-500">pts</span>
+                </div>
+                <div class="flex items-center gap-1.5 bg-amber-50 text-amber-700 px-3 py-1.5 rounded-full text-sm font-bold border border-amber-100" title="Racha de aciertos">
+                    <span>🔥</span>
+                    <span id="global-streak">0</span>
+                    <span class="hidden sm:inline text-xs font-semibold text-amber-500">racha</span>
+                </div>
+                <button onclick="openResetModal()" class="p-2 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-full transition-colors" title="Reiniciar progreso">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Barra de pestañas de navegación -->
+        <nav class="max-w-5xl mx-auto px-4 flex gap-1 overflow-x-auto no-scrollbar border-t border-slate-100 bg-slate-50/60">
+            <button data-tab="home" onclick="switchTab('home')" class="tab-btn px-4 py-2.5 text-sm font-semibold whitespace-nowrap border-b-2 transition-colors">
+                🏠 Inicio
+            </button>
+            <button data-tab="modales" onclick="switchTab('modales')" class="tab-btn px-4 py-2.5 text-sm font-semibold whitespace-nowrap border-b-2 transition-colors">
+                1. Verbos Modales
+            </button>
+            <button data-tab="satzklammer" onclick="switchTab('satzklammer')" class="tab-btn px-4 py-2.5 text-sm font-semibold whitespace-nowrap border-b-2 transition-colors">
+                2. Satzklammer
+            </button>
+            <button data-tab="vocab" onclick="switchTab('vocab')" class="tab-btn px-4 py-2.5 text-sm font-semibold whitespace-nowrap border-b-2 transition-colors">
+                3. Vocabulario
+            </button>
+            <button data-tab="redemittel" onclick="switchTab('redemittel')" class="tab-btn px-4 py-2.5 text-sm font-semibold whitespace-nowrap border-b-2 transition-colors">
+                4. Invitaciones
+            </button>
+        </nav>
+    </header>
+
+    <!-- Contenedor principal -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 sm:py-8">
+
+        <!-- ============================================== -->
+        <!-- PANTALLA: INICIO (HUB DE JUEGOS)               -->
+        <!-- ============================================== -->
+        <section id="view-home" class="fade-in">
+            <div class="bg-gradient-to-r from-indigo-600 via-blue-600 to-indigo-700 rounded-3xl p-6 sm:p-8 text-white shadow-xl mb-8 relative overflow-hidden">
+                <div class="relative z-10 max-w-2xl">
+                    <span class="inline-block bg-white/20 backdrop-blur-sm text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-3">
+                        Resumen Kapitel 2 / 7
+                    </span>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold mb-3">¡Domina el alemán jugando!</h2>
+                    <p class="text-indigo-100 text-sm sm:text-base leading-relaxed">
+                        Practica los verbos modales (<strong class="text-white">können, wollen, möchten</strong>), la estructura de la oración (<strong class="text-white">Satzklammer</strong>), el vocabulario de tiempo libre y las expresiones para invitaciones. Tu progreso se guarda automáticamente.
+                    </p>
+                </div>
+                <div class="hidden md:block absolute -right-6 -bottom-10 text-9xl opacity-15 select-none pointer-events-none">🇩🇪</div>
+            </div>
+
+            <!-- Grid de tarjetas de los 4 juegos -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <!-- Tarjeta 1 -->
+                <div onclick="switchTab('modales')" class="cursor-pointer bg-white rounded-2xl p-6 shadow-md hover:shadow-xl border border-indigo-50 transition-all hover:-translate-y-1 flex flex-col justify-between group">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center text-2xl font-bold">🧩</span>
+                            <span class="text-xs font-bold uppercase tracking-wide text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-full">Opción múltiple</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-2 group-hover:text-indigo-600 transition-colors">1. Verbos Modales</h3>
+                        <p class="text-slate-600 text-sm mb-4">Conjuga y distingue entre <strong>können</strong> (habilidad), <strong>wollen</strong> (deseo firme) y <strong>möchten</strong> (petición educada). Incluye tabla de chuleta rápida.</p>
+                    </div>
+                    <div class="text-indigo-600 font-bold text-sm flex items-center gap-1">
+                        Jugar ahora <span class="group-hover:translate-x-1 transition-transform">→</span>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 2 -->
+                <div onclick="switchTab('satzklammer')" class="cursor-pointer bg-white rounded-2xl p-6 shadow-md hover:shadow-xl border border-emerald-50 transition-all hover:-translate-y-1 flex flex-col justify-between group">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-2xl font-bold">🧱</span>
+                            <span class="text-xs font-bold uppercase tracking-wide text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-full">Constructor</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-2 group-hover:text-emerald-600 transition-colors">2. Satzklammer</h3>
+                        <p class="text-slate-600 text-sm mb-4">Ordena las palabras haciendo clic para formar la pinza verbal: verbo modal en Posición 2, infinitivo al final, <em>W-Fragen</em> y preguntas Sí/No.</p>
+                    </div>
+                    <div class="text-emerald-600 font-bold text-sm flex items-center gap-1">
+                        Jugar ahora <span class="group-hover:translate-x-1 transition-transform">→</span>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 3 -->
+                <div onclick="switchTab('vocab')" class="cursor-pointer bg-white rounded-2xl p-6 shadow-md hover:shadow-xl border border-amber-50 transition-all hover:-translate-y-1 flex flex-col justify-between group">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-2xl font-bold">🃏</span>
+                            <span class="text-xs font-bold uppercase tracking-wide text-amber-600 bg-amber-50 px-2.5 py-1 rounded-full">Emparejar</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-2 group-hover:text-amber-600 transition-colors">3. Vocabulario</h3>
+                        <p class="text-slate-600 text-sm mb-4">Encuentra las parejas alemán–español por categorías: actividades, deportes, naturaleza, sustantivos, adjetivos y adverbios.</p>
+                    </div>
+                    <div class="text-amber-600 font-bold text-sm flex items-center gap-1">
+                        Jugar ahora <span class="group-hover:translate-x-1 transition-transform">→</span>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 4 -->
+                <div onclick="switchTab('redemittel')" class="cursor-pointer bg-white rounded-2xl p-6 shadow-md hover:shadow-xl border border-rose-50 transition-all hover:-translate-y-1 flex flex-col justify-between group">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-2xl font-bold">💌</span>
+                            <span class="text-xs font-bold uppercase tracking-wide text-rose-600 bg-rose-50 px-2.5 py-1 rounded-full">Escenarios</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-2 group-hover:text-rose-600 transition-colors">4. Invitaciones (Redemittel)</h3>
+                        <p class="text-slate-600 text-sm mb-4">Elige la respuesta adecuada para agradecer, aceptar o rechazar invitaciones, despedirte y pedir cosas de forma educada.</p>
+                    </div>
+                    <div class="text-rose-600 font-bold text-sm flex items-center gap-1">
+                        Jugar ahora <span class="group-hover:translate-x-1 transition-transform">→</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- JUEGO 1: VERBOS MODALES                        -->
+        <!-- ============================================== -->
+        <section id="view-modales" class="hidden fade-in">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                <div>
+                    <h2 class="text-2xl font-extrabold text-slate-900">1. Verbos Modales</h2>
+                    <p class="text-sm text-slate-600">Elige la conjugación o el verbo modal correcto según el contexto.</p>
+                </div>
+                <button onclick="openCheatSheet()" class="inline-flex items-center gap-2 bg-amber-100 hover:bg-amber-200 text-amber-800 font-bold text-sm px-4 py-2 rounded-xl border border-amber-200 transition-colors shadow-sm">
+                    📋 Ver tabla de conjugación
+                </button>
+            </div>
+
+            <!-- Tarjeta del ejercicio -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-lg border border-indigo-100">
+                <div class="flex items-center justify-between mb-4">
+                    <span id="modal-q-badge" class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-indigo-100 text-indigo-700">Conjugación</span>
+                    <span id="modal-q-counter" class="text-xs font-semibold text-slate-400">Pregunta 1</span>
+                </div>
+
+                <p id="modal-q-prompt" class="text-xl sm:text-2xl font-bold text-slate-900 mb-2 leading-snug"></p>
+                <p id="modal-q-hint" class="text-sm text-slate-500 italic mb-6"></p>
+
+                <!-- Opciones -->
+                <div id="modal-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6"></div>
+
+                <!-- Retroalimentación -->
+                <div id="modal-feedback" class="hidden rounded-2xl p-4 mb-5 text-sm leading-relaxed"></div>
+
+                <!-- Controles -->
+                <div class="flex justify-end">
+                    <button id="modal-next-btn" onclick="nextModalQuestion()" class="hidden bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-6 py-2.5 rounded-xl shadow-md transition-colors">
+                        Siguiente pregunta →
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- JUEGO 2: SATZKLAMMER (CONSTRUCTOR)             -->
+        <!-- ============================================== -->
+        <section id="view-satzklammer" class="hidden fade-in">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                <div>
+                    <h2 class="text-2xl font-extrabold text-slate-900">2. Satzklammer (Constructor de Oraciones)</h2>
+                    <p class="text-sm text-slate-600">Haz clic en los bloques para construir la oración correcta en alemán.</p>
+                </div>
+                <span id="satz-counter" class="bg-emerald-100 text-emerald-700 font-bold text-xs px-3 py-1.5 rounded-full">Frase 1 / 10</span>
+            </div>
+
+            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-lg border border-emerald-100">
+                <!-- Pista en español -->
+                <div class="bg-indigo-50 border border-indigo-100 rounded-2xl p-4 mb-6">
+                    <div class="flex items-center justify-between gap-2 mb-1">
+                        <span class="text-xs font-bold uppercase tracking-wider text-indigo-500">Traduce y ordena:</span>
+                        <span id="satz-type" class="text-xs font-bold text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full"></span>
+                    </div>
+                    <p id="satz-es" class="text-lg sm:text-xl font-bold text-slate-900"></p>
+                </div>
+
+                <!-- Zona de respuesta (oración en construcción) -->
+                <div class="mb-2">
+                    <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Tu oración (haz clic en una palabra para devolverla):</span>
+                </div>
+                <div id="satz-answer-zone" class="min-h-[76px] bg-slate-50 border-2 border-dashed border-slate-300 rounded-2xl p-3 flex flex-wrap gap-2 items-center mb-6 transition-colors">
+                    <span class="text-slate-400 text-sm italic">Pulsa los bloques de abajo para empezar...</span>
+                </div>
+
+                <!-- Banco de palabras -->
+                <div class="mb-2">
+                    <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Palabras disponibles:</span>
+                </div>
+                <div id="satz-bank-zone" class="min-h-[76px] flex flex-wrap gap-2 mb-6"></div>
+
+                <!-- Retroalimentación -->
+                <div id="satz-feedback" class="hidden rounded-2xl p-4 mb-5 text-sm leading-relaxed"></div>
+
+                <!-- Botones -->
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">
+                    <button onclick="clearSatzAnswer()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition-colors">
+                        🗑️ Limpiar
+                    </button>
+                    <div class="flex gap-2">
+                        <button id="satz-check-btn" onclick="checkSatz()" class="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md transition-colors">
+                            Comprobar ✓
+                        </button>
+                        <button id="satz-next-btn" onclick="nextSatz()" class="hidden px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-md transition-colors">
+                            Siguiente frase →
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- JUEGO 3: VOCABULARIO (EMPAREJAR)               -->
+        <!-- ============================================== -->
+        <section id="view-vocab" class="hidden fade-in">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                <div>
+                    <h2 class="text-2xl font-extrabold text-slate-900">3. Vocabulario (Emparejar)</h2>
+                    <p class="text-sm text-slate-600">Empareja las 6 palabras en alemán con su traducción al español.</p>
+                </div>
+                <button onclick="startVocabRound()" class="bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm px-4 py-2 rounded-xl shadow-sm transition-colors">
+                    🔄 Nueva ronda
+                </button>
+            </div>
+
+            <!-- Selector de categorías -->
+            <div class="flex flex-wrap gap-2 mb-5">
+                <button data-cat="todas" onclick="setVocabCategory('todas')" class="cat-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition-colors border"></button>
+                <button data-cat="actividades" onclick="setVocabCategory('actividades')" class="cat-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition-colors border"></button>
+                <button data-cat="verbos" onclick="setVocabCategory('verbos')" class="cat-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition-colors border"></button>
+                <button data-cat="sustantivos" onclick="setVocabCategory('sustantivos')" class="cat-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition-colors border"></button>
+                <button data-cat="adjetivos" onclick="setVocabCategory('adjetivos')" class="cat-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition-colors border"></button>
+            </div>
+
+            <div class="bg-white rounded-3xl p-5 sm:p-8 shadow-lg border border-amber-100">
+                <div class="flex items-center justify-between mb-4 text-sm font-semibold">
+                    <span class="text-slate-500">Parejas encontradas: <strong id="vocab-matched-count" class="text-emerald-600">0</strong> / 6</span>
+                    <span id="vocab-status" class="text-indigo-600">Selecciona una palabra en alemán y su pareja en español.</span>
+                </div>
+
+                <!-- Columnas de emparejamiento -->
+                <div class="grid grid-cols-2 gap-3 sm:gap-6">
+                    <div>
+                        <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-3 text-center">🇩🇪 Deutsch</h3>
+                        <div id="vocab-de-col" class="flex flex-col gap-2.5"></div>
+                    </div>
+                    <div>
+                        <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-3 text-center">🇪🇸 Español</h3>
+                        <div id="vocab-es-col" class="flex flex-col gap-2.5"></div>
+                    </div>
+                </div>
+
+                <!-- Banner de ronda completada -->
+                <div id="vocab-complete" class="hidden mt-6 bg-emerald-50 border border-emerald-200 rounded-2xl p-5 text-center fade-in">
+                    <p class="text-emerald-800 font-extrabold text-lg mb-1">🎉 ¡Ronda completada!</p>
+                    <p class="text-emerald-700 text-sm mb-4">Has emparejado las 6 palabras correctamente.</p>
+                    <button onclick="startVocabRound()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-6 py-2.5 rounded-xl shadow-md transition-colors">
+                        Jugar otra ronda →
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- JUEGO 4: INVITACIONES Y SITUACIONES            -->
+        <!-- ============================================== -->
+        <section id="view-redemittel" class="hidden fade-in">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                <div>
+                    <h2 class="text-2xl font-extrabold text-slate-900">4. Invitaciones y Situaciones (Redemittel)</h2>
+                    <p class="text-sm text-slate-600">Elige la expresión más adecuada y educada para cada situación.</p>
+                </div>
+                <span id="rede-counter" class="bg-rose-100 text-rose-700 font-bold text-xs px-3 py-1.5 rounded-full">Escenario 1</span>
+            </div>
+
+            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-lg border border-rose-100">
+                <div class="bg-rose-50/70 border border-rose-100 rounded-2xl p-5 mb-6">
+                    <span id="rede-tag" class="inline-block text-xs font-bold uppercase tracking-wider text-rose-600 mb-2">Situación</span>
+                    <p id="rede-scenario" class="text-lg sm:text-xl font-bold text-slate-900 leading-snug"></p>
+                    <p id="rede-context" class="text-sm text-slate-600 mt-2"></p>
+                </div>
+
+                <div id="rede-options" class="flex flex-col gap-3 mb-6"></div>
+
+                <div id="rede-feedback" class="hidden rounded-2xl p-4 mb-5 text-sm leading-relaxed"></div>
+
+                <div class="flex justify-end">
+                    <button id="rede-next-btn" onclick="nextRede()" class="hidden bg-rose-600 hover:bg-rose-700 text-white font-bold px-6 py-2.5 rounded-xl shadow-md transition-colors">
+                        Siguiente escenario →
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-center py-6 px-4 text-xs text-slate-500">
+        Hecho para estudiar <strong class="text-slate-700">RESUMEN KAPITEL 2 / Kapitel 7</strong> · Listo para subir a Netlify Drop.
+    </footer>
+
+    <!-- ============================================== -->
+    <!-- MODAL: TABLA DE CONJUGACIÓN (CHULETA)          -->
+    <!-- ============================================== -->
+    <div id="cheat-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl shadow-2xl max-w-2xl w-full p-6 sm:p-8 max-h-[90vh] overflow-y-auto fade-in">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-xl font-extrabold text-slate-900">📋 Tabla de Conjugación (Presente)</h3>
+                <button onclick="closeCheatSheet()" class="p-2 rounded-full hover:bg-slate-100 text-slate-500 transition-colors">
+                    ✕
+                </button>
+            </div>
+
+            <div class="overflow-x-auto rounded-2xl border border-slate-200 mb-5">
+                <table class="w-full text-sm text-left">
+                    <thead class="bg-indigo-600 text-white">
+                        <tr>
+                            <th class="px-4 py-3 font-bold">Pronombre</th>
+                            <th class="px-4 py-3 font-bold">können <span class="font-normal opacity-80">(poder/saber)</span></th>
+                            <th class="px-4 py-3 font-bold">wollen <span class="font-normal opacity-80">(querer)</span></th>
+                            <th class="px-4 py-3 font-bold">möchten <span class="font-normal opacity-80">(quisiera)</span></th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100">
+                        <tr class="bg-amber-50/70">
+                            <td class="px-4 py-2.5 font-bold text-slate-800">ich (yo)</td>
+                            <td class="px-4 py-2.5 font-bold text-indigo-700">kann</td>
+                            <td class="px-4 py-2.5 font-bold text-indigo-700">will</td>
+                            <td class="px-4 py-2.5 font-bold text-indigo-700">möchte</td>
+                        </tr>
+                        <tr>
+                            <td class="px-4 py-2.5 font-semibold text-slate-700">du (tú)</td>
+                            <td class="px-4 py-2.5">kannst</td>
+                            <td class="px-4 py-2.5">willst</td>
+                            <td class="px-4 py-2.5">möchtest</td>
+                        </tr>
+                        <tr class="bg-amber-50/70">
+                            <td class="px-4 py-2.5 font-bold text-slate-800">er / sie / es</td>
+                            <td class="px-4 py-2.5 font-bold text-indigo-700">kann</td>
+                            <td class="px-4 py-2.5 font-bold text-indigo-700">will</td>
+                            <td class="px-4 py-2.5 font-bold text-indigo-700">möchte</td>
+                        </tr>
+                        <tr>
+                            <td class="px-4 py-2.5 font-semibold text-slate-700">wir (nosotros/as)</td>
+                            <td class="px-4 py-2.5">können</td>
+                            <td class="px-4 py-2.5">wollen</td>
+                            <td class="px-4 py-2.5">möchten</td>
+                        </tr>
+                        <tr>
+                            <td class="px-4 py-2.5 font-semibold text-slate-700">ihr (vosotros/as)</td>
+                            <td class="px-4 py-2.5">könnt</td>
+                            <td class="px-4 py-2.5">wollt</td>
+                            <td class="px-4 py-2.5">möchtet</td>
+                        </tr>
+                        <tr>
+                            <td class="px-4 py-2.5 font-semibold text-slate-700">sie / Sie</td>
+                            <td class="px-4 py-2.5">können</td>
+                            <td class="px-4 py-2.5">wollen</td>
+                            <td class="px-4 py-2.5">möchten</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 text-sm text-amber-900 space-y-2">
+                <p><strong>💡 Regla clave 1:</strong> En los tres verbos, la <strong>1.ª persona (ich)</strong> y la <strong>3.ª persona (er/sie/es)</strong> son <strong>idénticas</strong> y no llevan terminación.</p>
+                <p><strong>💡 Regla clave 2:</strong> Para pedir cosas en una tienda, restaurante o a alguien, usa siempre <strong>möchten</strong> (<em>Ich möchte eine Cola haben</em>), porque <strong>wollen</strong> suena brusco o maleducado.</p>
+            </div>
+
+            <div class="mt-5 text-right">
+                <button onclick="closeCheatSheet()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-6 py-2.5 rounded-xl transition-colors">
+                    ¡Entendido!
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================== -->
+    <!-- MODAL: CONFIRMAR REINICIO                      -->
+    <!-- ============================================== -->
+    <div id="reset-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl shadow-2xl max-w-sm w-full p-6 text-center fade-in">
+            <div class="w-12 h-12 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center text-2xl mx-auto mb-3">⚠️</div>
+            <h3 class="text-lg font-extrabold text-slate-900 mb-2">¿Reiniciar progreso?</h3>
+            <p class="text-sm text-slate-600 mb-5">Se pondrán a cero tu puntuación y tu racha guardadas en este navegador.</p>
+            <div class="flex gap-3 justify-center">
+                <button onclick="closeResetModal()" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition-colors">
+                    Cancelar
+                </button>
+                <button onclick="confirmResetProgress()" class="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm transition-colors">
+                    Sí, reiniciar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================== -->
+    <!-- LÓGICA DE LA APLICACIÓN                        -->
+    <!-- ============================================== -->
+    <script>
+        // ---- ESTADO GLOBAL Y LOCALSTORAGE ----
+        const STORAGE_KEY = 'deutsch_trainer_kap2_7_v1';
+        let appState = { score: 0, streak: 0 };
+
+        function loadState() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    appState.score = Number(parsed.score) || 0;
+                    appState.streak = Number(parsed.streak) || 0;
+                }
+            } catch (e) {
+                console.warn('No se pudo cargar localStorage:', e);
+            }
+            updateScoreUI();
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+            } catch (e) {
+                console.warn('No se pudo guardar en localStorage:', e);
+            }
+            updateScoreUI();
+        }
+
+        function updateScoreUI() {
+            document.getElementById('global-score').textContent = appState.score;
+            document.getElementById('global-streak').textContent = appState.streak;
+        }
+
+        function addPoint(points = 10) {
+            appState.score += points;
+            appState.streak += 1;
+            saveState();
+        }
+
+        function resetStreak() {
+            appState.streak = 0;
+            saveState();
+        }
+
+        function openResetModal() { document.getElementById('reset-modal').classList.remove('hidden'); }
+        function closeResetModal() { document.getElementById('reset-modal').classList.add('hidden'); }
+        function confirmResetProgress() {
+            appState = { score: 0, streak: 0 };
+            saveState();
+            closeResetModal();
+        }
+
+        // Modal de tabla de conjugación
+        function openCheatSheet() { document.getElementById('cheat-modal').classList.remove('hidden'); }
+        function closeCheatSheet() { document.getElementById('cheat-modal').classList.add('hidden'); }
+
+        // Cerrar modales con Escape
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeCheatSheet();
+                closeResetModal();
+            }
+        });
+
+        // Utilidad: mezclar arrays (Fisher-Yates)
+        function shuffle(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        // ---- NAVEGACIÓN POR PESTAÑAS ----
+        function switchTab(tabId) {
+            const views = ['home', 'modales', 'satzklammer', 'vocab', 'redemittel'];
+            views.forEach(v => {
+                document.getElementById(`view-${v}`).classList.toggle('hidden', v !== tabId);
+            });
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                const active = btn.dataset.tab === tabId;
+                btn.classList.toggle('border-indigo-600', active);
+                btn.classList.toggle('text-indigo-700', active);
+                btn.classList.toggle('border-transparent', !active);
+                btn.classList.toggle('text-slate-500', !active);
+                btn.classList.toggle('hover:text-slate-800', !active);
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ==============================================
+        // JUEGO 1: VERBOS MODALES
+        // ==============================================
+        const modalQuestions = [
+            {
+                badge: 'Conjugación',
+                prompt: 'Ich ____ gut tanzen.',
+                hint: 'Pista: poder / saber (können) · 1.ª persona singular',
+                options: ['kann', 'kannst', 'können', 'könnt'],
+                correct: 'kann',
+                explanation: 'Con "ich" se usa "kann". Recuerda: en 1.ª (ich) y 3.ª persona singular (er/sie/es) no lleva terminación.'
+            },
+            {
+                badge: 'Conjugación',
+                prompt: '____ du Spanisch sprechen?',
+                hint: 'Pista: poder / saber (können) · 2.ª persona singular',
+                options: ['Kann', 'Kannst', 'Könnt', 'Können'],
+                correct: 'Kannst',
+                explanation: 'Con "du" el verbo können se conjuga como "kannst".'
+            },
+            {
+                badge: 'Conjugación',
+                prompt: 'José Luis ____ Fußball spielen.',
+                hint: 'Pista: poder / saber (können) · 3.ª persona singular (er)',
+                options: ['kann', 'kannst', 'können', 'könnt'],
+                correct: 'kann',
+                explanation: 'Con "er/sie/es" (José Luis) können es "kann", igual que con "ich".'
+            },
+            {
+                badge: 'Conjugación',
+                prompt: 'Wir ____ Basketball spielen.',
+                hint: 'Pista: querer (wollen) · 1.ª persona plural',
+                options: ['will', 'willst', 'wollen', 'wollt'],
+                correct: 'wollen',
+                explanation: 'Con "wir" (nosotros) usamos el infinitivo: "wollen".'
+            },
+            {
+                badge: 'Conjugación',
+                prompt: '____ ihr mitkommen?',
+                hint: 'Pista: querer (wollen) · 2.ª persona plural',
+                options: ['Wollt', 'Wollen', 'Willst', 'Will'],
+                correct: 'Wollt',
+                explanation: 'Con "ihr" (vosotros) wollen se conjuga como "wollt".'
+            },
+            {
+                badge: 'Conjugación',
+                prompt: 'Am Sonntag ____ ich lange schlafen.',
+                hint: 'Pista: querer (wollen) · 1.ª persona singular',
+                options: ['will', 'willst', 'wollen', 'wollt'],
+                correct: 'will',
+                explanation: 'Con "ich" wollen es "will" (sin terminación).'
+            },
+            {
+                badge: 'Conjugación',
+                prompt: 'Was ____ du machen?',
+                hint: 'Pista: querer (wollen) · 2.ª persona singular',
+                options: ['will', 'willst', 'wollt', 'wollen'],
+                correct: 'willst',
+                explanation: 'Con "du" wollen se conjuga como "willst".'
+            },
+            {
+                badge: 'Conjugación',
+                prompt: 'Ich ____ eine Cola haben.',
+                hint: 'Pista: forma educada (möchten) · 1.ª persona singular',
+                options: ['möchte', 'möchtest', 'möchten', 'möchtet'],
+                correct: 'möchte',
+                explanation: 'Con "ich" möchten es "möchte" (igual que con er/sie/es).'
+            },
+            {
+                badge: 'Conjugación',
+                prompt: '____ du auch eine Pizza?',
+                hint: 'Pista: forma educada (möchten) · 2.ª persona singular',
+                options: ['Möchte', 'Möchtest', 'Möchtet', 'Möchten'],
+                correct: 'Möchtest',
+                explanation: 'Con "du" möchten se conjuga como "möchtest".'
+            },
+            {
+                badge: 'Conjugación',
+                prompt: '____ ihr etwas trinken?',
+                hint: 'Pista: forma educada (möchten) · 2.ª persona plural',
+                options: ['Möchten', 'Möchtet', 'Möchtest', 'Möchte'],
+                correct: 'Möchtet',
+                explanation: 'Con "ihr" möchten se conjuga como "möchtet".'
+            },
+            {
+                badge: 'Contexto',
+                prompt: 'En una cafetería, quieres pedir una Coca-Cola de forma educada:',
+                hint: 'Pista: ¿wollen o möchten?',
+                options: ['Ich möchte eine Cola haben.', 'Ich will eine Cola haben.', 'Ich kann eine Cola haben.', 'Ich könnt eine Cola haben.'],
+                correct: 'Ich möchte eine Cola haben.',
+                explanation: 'Regla clave: para pedir cosas en una tienda o restaurante siempre se usa "möchten", ya que "wollen" suena brusco.'
+            },
+            {
+                badge: 'Contexto',
+                prompt: 'Quieres expresar que lamentablemente NO puedes ir a la fiesta:',
+                hint: 'Pista: posibilidad / capacidad',
+                options: ['Ich kann leider nicht kommen.', 'Ich will leider nicht kommen.', 'Ich möchte leider nicht kommen.', 'Ich kannst leider nicht kommen.'],
+                correct: 'Ich kann leider nicht kommen.',
+                explanation: '"können" indica capacidad o posibilidad: "Ich kann leider nicht kommen".'
+            },
+            {
+                badge: 'Contexto',
+                prompt: 'Quieres expresar una habilidad (saber nadar o bailar bien):',
+                hint: 'Pista: ¿qué verbo modal expresa habilidad?',
+                options: ['können', 'wollen', 'möchten', 'haben'],
+                correct: 'können',
+                explanation: 'Usamos "können" para habilidades, capacidades o posibilidades (ej. Ich kann gut tanzen).'
+            },
+            {
+                badge: 'Contexto',
+                prompt: 'Quieres expresar un deseo firme o una intención clara:',
+                hint: 'Pista: "Quiero dormir hasta tarde"',
+                options: ['wollen', 'können', 'möchten', 'sein'],
+                correct: 'wollen',
+                explanation: '"wollen" expresa una voluntad firme o intención (ej. Ich will lange schlafen).'
+            }
+        ];
+
+        let modalOrder = [];
+        let modalIdx = 0;
+
+        function initModales() {
+            modalOrder = shuffle(modalQuestions);
+            modalIdx = 0;
+            renderModalQuestion();
+        }
+
+        function renderModalQuestion() {
+            const q = modalOrder[modalIdx];
+            document.getElementById('modal-q-badge').textContent = q.badge;
+            document.getElementById('modal-q-counter').textContent = `Pregunta ${modalIdx + 1} / ${modalOrder.length}`;
+            document.getElementById('modal-q-prompt').textContent = q.prompt;
+            document.getElementById('modal-q-hint').textContent = q.hint;
+
+            const optsEl = document.getElementById('modal-options');
+            optsEl.innerHTML = '';
+            const feedbackEl = document.getElementById('modal-feedback');
+            feedbackEl.classList.add('hidden');
+            document.getElementById('modal-next-btn').classList.add('hidden');
+
+            shuffle(q.options).forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = 'p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-indigo-400 hover:bg-indigo-50/50 text-left font-bold text-slate-800 transition-all text-base';
+                btn.textContent = opt;
+                btn.onclick = () => selectModalOption(btn, opt, q);
+                optsEl.appendChild(btn);
+            });
+        }
+
+        function selectModalOption(clickedBtn, chosen, q) {
+            const allBtns = document.querySelectorAll('#modal-options button');
+            allBtns.forEach(b => b.disabled = true);
+
+            const feedbackEl = document.getElementById('modal-feedback');
+            feedbackEl.classList.remove('hidden');
+
+            if (chosen === q.correct) {
+                clickedBtn.className = 'p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-50 text-left font-bold text-emerald-800 text-base pop';
+                feedbackEl.className = 'rounded-2xl p-4 mb-5 text-sm leading-relaxed bg-emerald-50 border border-emerald-200 text-emerald-900';
+                feedbackEl.innerHTML = `<strong>✅ ¡Correcto! (+10 pts)</strong><br>${q.explanation}`;
+                addPoint(10);
+            } else {
+                clickedBtn.className = 'p-4 rounded-2xl border-2 border-rose-500 bg-rose-50 text-left font-bold text-rose-800 text-base shake';
+                allBtns.forEach(b => {
+                    if (b.textContent === q.correct) {
+                        b.className = 'p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-50 text-left font-bold text-emerald-800 text-base';
+                    }
+                });
+                feedbackEl.className = 'rounded-2xl p-4 mb-5 text-sm leading-relaxed bg-rose-50 border border-rose-200 text-rose-900';
+                feedbackEl.innerHTML = `<strong>❌ Ups, la respuesta correcta es "${q.correct}".</strong><br>${q.explanation}`;
+                resetStreak();
+            }
+
+            document.getElementById('modal-next-btn').classList.remove('hidden');
+        }
+
+        function nextModalQuestion() {
+            modalIdx++;
+            if (modalIdx >= modalOrder.length) {
+                modalOrder = shuffle(modalQuestions);
+                modalIdx = 0;
+            }
+            renderModalQuestion();
+        }
+
+        // ==============================================
+        // JUEGO 2: SATZKLAMMER (CONSTRUCTOR DE FRASES)
+        // ==============================================
+        const satzSentences = [
+            {
+                es: 'Quiero montar a caballo el sábado.',
+                type: 'Enunciativa (Pos. 2 + Final)',
+                words: ['Ich', 'will', 'am Samstag', 'reiten.'],
+                tip: 'Verbo modal "will" en Posición 2 y el infinitivo "reiten" al final.'
+            },
+            {
+                es: 'José Luis sabe jugar al fútbol.',
+                type: 'Enunciativa (Pos. 2 + Final)',
+                words: ['José Luis', 'kann', 'Fußball', 'spielen.'],
+                tip: '"kann" en Posición 2 y "spielen" al final formando el paréntesis oracional.'
+            },
+            {
+                es: 'El domingo quiero dormir hasta tarde.',
+                type: 'Complemento de tiempo al inicio',
+                words: ['Am Sonntag', 'will', 'ich', 'lange', 'schlafen.'],
+                tip: 'Al poner "Am Sonntag" en Posición 1, el verbo modal "will" sigue en Posición 2 y el sujeto "ich" pasa a Posición 3.'
+            },
+            {
+                es: '¿Qué quieres hacer?',
+                type: 'W-Frage',
+                words: ['Was', 'willst', 'du', 'machen?'],
+                tip: 'En preguntas con W-Frage: partícula "Was" (Pos. 1), verbo modal "willst" (Pos. 2) e infinitivo al final.'
+            },
+            {
+                es: '¿Sabes hablar español?',
+                type: 'Pregunta cerrada (Sí/No)',
+                words: ['Kannst', 'du', 'Spanisch', 'sprechen?'],
+                tip: 'En preguntas Sí/No, el verbo modal "Kannst" va en Posición 1 y el infinitivo "sprechen" al final.'
+            },
+            {
+                es: '¿Queréis venir con nosotros?',
+                type: 'Pregunta cerrada (Sí/No)',
+                words: ['Wollt', 'ihr', 'mitkommen?'],
+                tip: 'Pregunta Sí/No: verbo modal "Wollt" en Posición 1 y verbo separable en infinitivo "mitkommen" al final.'
+            },
+            {
+                es: 'Quisiera tomar una Coca-Cola.',
+                type: 'Petición educada',
+                words: ['Ich', 'möchte', 'eine Cola', 'haben.'],
+                tip: 'Usamos "möchte" en Posición 2 para pedir con educación y "haben" al final.'
+            },
+            {
+                es: 'Sé / puedo bailar bien.',
+                type: 'Enunciativa (Habilidad)',
+                words: ['Ich', 'kann', 'gut', 'tanzen.'],
+                tip: '"kann" (Pos. 2) + "gut" + "tanzen" (Final).'
+            },
+            {
+                es: 'Lamentablemente no puedo venir.',
+                type: 'Rechazar invitación',
+                words: ['Ich', 'kann', 'leider', 'nicht', 'kommen.'],
+                tip: 'Satzklammer con "kann" en Posición 2 y "kommen" al final.'
+            },
+            {
+                es: 'Queremos jugar al baloncesto.',
+                type: 'Enunciativa (Intención)',
+                words: ['Wir', 'wollen', 'Basketball', 'spielen.'],
+                tip: '"wollen" en Posición 2 y "spielen" al final.'
+            }
+        ];
+
+        let satzIdx = 0;
+        let satzBank = [];
+        let satzSelected = [];
+        let satzChecked = false;
+
+        function initSatz() {
+            satzIdx = 0;
+            loadSatz();
+        }
+
+        function loadSatz() {
+            const s = satzSentences[satzIdx];
+            satzChecked = false;
+            satzSelected = [];
+            satzBank = shuffle(s.words.map((text, id) => ({ id, text })));
+
+            document.getElementById('satz-counter').textContent = `Frase ${satzIdx + 1} / ${satzSentences.length}`;
+            document.getElementById('satz-type').textContent = s.type;
+            document.getElementById('satz-es').textContent = s.es;
+            document.getElementById('satz-feedback').classList.add('hidden');
+            document.getElementById('satz-check-btn').classList.remove('hidden');
+            document.getElementById('satz-next-btn').classList.add('hidden');
+
+            renderSatzZones();
+        }
+
+        function renderSatzZones() {
+            const ansZone = document.getElementById('satz-answer-zone');
+            const bankZone = document.getElementById('satz-bank-zone');
+
+            ansZone.innerHTML = '';
+            if (satzSelected.length === 0) {
+                ansZone.innerHTML = '<span class="text-slate-400 text-sm italic">Pulsa los bloques de abajo para empezar...</span>';
+            } else {
+                satzSelected.forEach(item => {
+                    const btn = document.createElement('button');
+                    btn.className = 'px-4 py-2 rounded-xl bg-indigo-600 text-white font-bold text-sm sm:text-base shadow-sm hover:bg-indigo-700 transition-transform active:scale-95';
+                    btn.textContent = item.text;
+                    btn.disabled = satzChecked;
+                    btn.onclick = () => moveToBank(item.id);
+                    ansZone.appendChild(btn);
+                });
+            }
+
+            bankZone.innerHTML = '';
+            satzBank.forEach(item => {
+                const btn = document.createElement('button');
+                btn.className = 'px-4 py-2 rounded-xl bg-white border-2 border-slate-200 text-slate-800 font-bold text-sm sm:text-base shadow-sm hover:border-indigo-400 hover:bg-indigo-50 transition-transform active:scale-95';
+                btn.textContent = item.text;
+                btn.disabled = satzChecked;
+                btn.onclick = () => moveToAnswer(item.id);
+                bankZone.appendChild(btn);
+            });
+        }
+
+        function moveToAnswer(id) {
+            const idx = satzBank.findIndex(x => x.id === id);
+            if (idx === -1) return;
+            const [item] = satzBank.splice(idx, 1);
+            satzSelected.push(item);
+            renderSatzZones();
+        }
+
+        function moveToBank(id) {
+            const idx = satzSelected.findIndex(x => x.id === id);
+            if (idx === -1) return;
+            const [item] = satzSelected.splice(idx, 1);
+            satzBank.push(item);
+            renderSatzZones();
+        }
+
+        function clearSatzAnswer() {
+            if (satzChecked) return;
+            satzBank = shuffle([...satzBank, ...satzSelected]);
+            satzSelected = [];
+            renderSatzZones();
+        }
+
+        function checkSatz() {
+            if (satzSelected.length === 0) return;
+            const s = satzSentences[satzIdx];
+            const userSentence = satzSelected.map(x => x.text).join(' ');
+            const correctSentence = s.words.join(' ');
+            const fb = document.getElementById('satz-feedback');
+            fb.classList.remove('hidden');
+
+            if (userSentence === correctSentence) {
+                satzChecked = true;
+                renderSatzZones();
+                fb.className = 'rounded-2xl p-4 mb-5 text-sm leading-relaxed bg-emerald-50 border border-emerald-200 text-emerald-900 pop';
+                fb.innerHTML = `<strong>✅ ¡Perfecto! (+15 pts)</strong><br>${s.tip}`;
+                addPoint(15);
+                document.getElementById('satz-check-btn').classList.add('hidden');
+                document.getElementById('satz-next-btn').classList.remove('hidden');
+            } else {
+                fb.className = 'rounded-2xl p-4 mb-5 text-sm leading-relaxed bg-rose-50 border border-rose-200 text-rose-900 shake';
+                fb.innerHTML = `<strong>❌ Aún no es exacto.</strong><br>Intenta recolocar las palabras. <em>Pista:</em> ${s.tip}`;
+                resetStreak();
+            }
+        }
+
+        function nextSatz() {
+            satzIdx = (satzIdx + 1) % satzSentences.length;
+            loadSatz();
+        }
+
+        // ==============================================
+        // JUEGO 3: VOCABULARIO (EMPAREJAR)
+        // ==============================================
+        const vocabCategories = {
+            todas: 'Todas',
+            actividades: 'Actividades y Lugares',
+            verbos: 'Verbos y Deportes',
+            sustantivos: 'Naturaleza y Sustantivos',
+            adjetivos: 'Adjetivos y Adverbios'
+        };
+
+        const vocabData = [
+            // Actividades y Lugares
+            { de: 'der Chor', es: 'el coro', cat: 'actividades' },
+            { de: 'die AG', es: 'el taller / actividad extraescolar', cat: 'actividades' },
+            { de: 'der Club', es: 'el club', cat: 'actividades' },
+            { de: 'der Schulgarten', es: 'el huerto escolar', cat: 'actividades' },
+            { de: 'die Freiwillige Feuerwehr', es: 'los bomberos voluntarios', cat: 'actividades' },
+            { de: 'das Camp', es: 'el campamento', cat: 'actividades' },
+            { de: 'das Tanzstudio', es: 'el estudio de baile', cat: 'actividades' },
+            { de: 'das Schulfest', es: 'la fiesta del colegio', cat: 'actividades' },
+            { de: 'die Musik', es: 'la música', cat: 'actividades' },
+            { de: 'das Lied', es: 'la canción', cat: 'actividades' },
+            { de: 'der Kampfsport', es: 'las artes marciales', cat: 'actividades' },
+            { de: 'das Training', es: 'el entrenamiento', cat: 'actividades' },
+            { de: 'das Team', es: 'el equipo', cat: 'actividades' },
+            { de: 'die Computerspiele', es: 'los videojuegos', cat: 'actividades' },
+            // Verbos y Deportes
+            { de: 'spielen', es: 'jugar / tocar un instrumento', cat: 'verbos' },
+            { de: 'fahren', es: 'ir en vehículo / montar', cat: 'verbos' },
+            { de: 'singen', es: 'cantar', cat: 'verbos' },
+            { de: 'tanzen', es: 'bailar', cat: 'verbos' },
+            { de: 'reiten', es: 'montar a caballo', cat: 'verbos' },
+            { de: 'schwimmen', es: 'nadar', cat: 'verbos' },
+            { de: 'boxen', es: 'boxear', cat: 'verbos' },
+            { de: 'kochen', es: 'cocinar', cat: 'verbos' },
+            { de: 'malen', es: 'pintar / dibujar', cat: 'verbos' },
+            { de: 'trainieren', es: 'entrenar', cat: 'verbos' },
+            { de: 'arbeiten', es: 'trabajar', cat: 'verbos' },
+            { de: 'planen', es: 'planear', cat: 'verbos' },
+            { de: 'lernen', es: 'aprender / estudiar', cat: 'verbos' },
+            { de: 'fernsehen', es: 'ver la televisión', cat: 'verbos' },
+            { de: 'schlafen', es: 'dormir', cat: 'verbos' },
+            { de: 'aufstehen', es: 'levantarse', cat: 'verbos' },
+            { de: 'mitmachen', es: 'participar / apuntarse', cat: 'verbos' },
+            { de: 'mitkommen', es: 'acompañar / venir con alguien', cat: 'verbos' },
+            { de: 'mitfahren', es: 'ir con alguien (en vehículo)', cat: 'verbos' },
+            { de: 'mitbringen', es: 'traer consigo', cat: 'verbos' },
+            { de: 'ausprobieren', es: 'probar / intentar', cat: 'verbos' },
+            { de: 'chillen', es: 'relajarse / pasar el rato', cat: 'verbos' },
+            // Naturaleza y Sustantivos
+            { de: 'die Natur', es: 'la naturaleza', cat: 'sustantivos' },
+            { de: 'der Garten', es: 'el jardín / huerto', cat: 'sustantivos' },
+            { de: 'die Blume', es: 'la flor', cat: 'sustantivos' },
+            { de: 'das Obst', es: 'la fruta', cat: 'sustantivos' },
+            { de: 'das Gemüse', es: 'la verdura', cat: 'sustantivos' },
+            { de: 'das Pferd', es: 'el caballo', cat: 'sustantivos' },
+            { de: 'der Stall', es: 'el establo / la cuadra', cat: 'sustantivos' },
+            { de: 'das Feuer', es: 'el fuego', cat: 'sustantivos' },
+            { de: 'die Hilfe', es: 'la ayuda', cat: 'sustantivos' },
+            { de: 'die Konzentration', es: 'la concentración', cat: 'sustantivos' },
+            { de: 'die Technik', es: 'la técnica', cat: 'sustantivos' },
+            { de: 'die Theorie / die Praxis', es: 'la teoría / la práctica', cat: 'sustantivos' },
+            { de: 'der Spaß', es: 'la diversión', cat: 'sustantivos' },
+            { de: 'die Zeit', es: 'el tiempo', cat: 'sustantivos' },
+            { de: 'die Hausaufgaben', es: 'los deberes', cat: 'sustantivos' },
+            { de: 'die Einladung', es: 'la invitación', cat: 'sustantivos' },
+            { de: 'das Programm', es: 'el programa', cat: 'sustantivos' },
+            { de: 'die Ruhe', es: 'la tranquilidad / calma', cat: 'sustantivos' },
+            { de: 'der Park', es: 'el parque', cat: 'sustantivos' },
+            { de: 'das Kino', es: 'el cine', cat: 'sustantivos' },
+            { de: 'das Café', es: 'la cafetería', cat: 'sustantivos' },
+            { de: 'die Stadt', es: 'la ciudad', cat: 'sustantivos' },
+            { de: 'das Stadion', es: 'el estadio', cat: 'sustantivos' },
+            // Adjetivos y Adverbios
+            { de: 'gut', es: 'bien', cat: 'adjetivos' },
+            { de: 'super / cool / topfit', es: 'genial / guay / en plena forma', cat: 'adjetivos' },
+            { de: 'langweilig', es: 'aburrido', cat: 'adjetivos' },
+            { de: 'stark', es: 'fuerte', cat: 'adjetivos' },
+            { de: 'klein', es: 'pequeño', cat: 'adjetivos' },
+            { de: 'blöd', es: 'tonto / fastidioso', cat: 'adjetivos' },
+            { de: 'leise', es: 'bajo (de volumen) / silencioso', cat: 'adjetivos' },
+            { de: 'draußen', es: 'fuera / al aire libre', cat: 'adjetivos' },
+            { de: 'heute', es: 'hoy', cat: 'adjetivos' },
+            { de: 'am Nachmittag / nachmittags', es: 'por la tarde', cat: 'adjetivos' },
+            { de: 'lange', es: 'mucho tiempo / hasta tarde', cat: 'adjetivos' },
+            { de: 'leider', es: 'lamentablemente / por desgracia', cat: 'adjetivos' },
+            { de: 'gerne', es: 'con mucho gusto', cat: 'adjetivos' }
+        ];
+
+        let currentCat = 'todas';
+        let selectedDe = null;
+        let selectedEs = null;
+        let matchedPairs = 0;
+
+        function setVocabCategory(cat) {
+            currentCat = cat;
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                const key = btn.dataset.cat;
+                btn.textContent = vocabCategories[key];
+                const active = key === cat;
+                btn.className = active
+                    ? 'cat-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition-colors border border-amber-500 bg-amber-500 text-white shadow-sm'
+                    : 'cat-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition-colors border border-slate-200 bg-white text-slate-600 hover:border-amber-300';
+            });
+            startVocabRound();
+        }
+
+        function startVocabRound() {
+            const pool = currentCat === 'todas'
+                ? vocabData
+                : vocabData.filter(item => item.cat === currentCat);
+            const roundItems = shuffle(pool).slice(0, 6);
+
+            selectedDe = null;
+            selectedEs = null;
+            matchedPairs = 0;
+            document.getElementById('vocab-matched-count').textContent = '0';
+            document.getElementById('vocab-status').textContent = 'Selecciona una palabra en alemán y su pareja en español.';
+            document.getElementById('vocab-complete').classList.add('hidden');
+
+            const deCol = document.getElementById('vocab-de-col');
+            const esCol = document.getElementById('vocab-es-col');
+            deCol.innerHTML = '';
+            esCol.innerHTML = '';
+
+            shuffle(roundItems).forEach(item => {
+                const btn = document.createElement('button');
+                btn.className = 'vocab-card-de w-full p-3.5 rounded-2xl border-2 border-slate-200 bg-white hover:border-indigo-400 font-bold text-slate-800 text-sm sm:text-base transition-all text-center shadow-sm';
+                btn.textContent = item.de;
+                btn.dataset.key = item.de;
+                btn.onclick = () => selectVocabCard('de', btn);
+                deCol.appendChild(btn);
+            });
+
+            shuffle(roundItems).forEach(item => {
+                const btn = document.createElement('button');
+                btn.className = 'vocab-card-es w-full p-3.5 rounded-2xl border-2 border-slate-200 bg-white hover:border-indigo-400 font-semibold text-slate-700 text-sm sm:text-base transition-all text-center shadow-sm';
+                btn.textContent = item.es;
+                btn.dataset.key = item.de;
+                btn.onclick = () => selectVocabCard('es', btn);
+                esCol.appendChild(btn);
+            });
+        }
+
+        function selectVocabCard(lang, btn) {
+            if (btn.disabled) return;
+
+            if (lang === 'de') {
+                if (selectedDe) {
+                    selectedDe.classList.remove('border-indigo-500', 'bg-indigo-50', 'text-indigo-700');
+                }
+                selectedDe = btn;
+                selectedDe.classList.add('border-indigo-500', 'bg-indigo-50', 'text-indigo-700');
+            } else {
+                if (selectedEs) {
+                    selectedEs.classList.remove('border-indigo-500', 'bg-indigo-50', 'text-indigo-700');
+                }
+                selectedEs = btn;
+                selectedEs.classList.add('border-indigo-500', 'bg-indigo-50', 'text-indigo-700');
+            }
+
+            if (selectedDe && selectedEs) {
+                const btnA = selectedDe;
+                const btnB = selectedEs;
+                selectedDe = null;
+                selectedEs = null;
+
+                if (btnA.dataset.key === btnB.dataset.key) {
+                    btnA.disabled = true;
+                    btnB.disabled = true;
+                    btnA.className = 'w-full p-3.5 rounded-2xl border-2 border-emerald-400 bg-emerald-50 font-bold text-emerald-800 text-sm sm:text-base text-center opacity-75 pop';
+                    btnB.className = 'w-full p-3.5 rounded-2xl border-2 border-emerald-400 bg-emerald-50 font-semibold text-emerald-800 text-sm sm:text-base text-center opacity-75 pop';
+                    matchedPairs++;
+                    document.getElementById('vocab-matched-count').textContent = matchedPairs;
+                    document.getElementById('vocab-status').textContent = '✅ ¡Pareja correcta! (+5 pts)';
+                    addPoint(5);
+
+                    if (matchedPairs === 6) {
+                        document.getElementById('vocab-complete').classList.remove('hidden');
+                        document.getElementById('vocab-status').textContent = '🎉 ¡Excelente trabajo!';
+                    }
+                } else {
+                    btnA.classList.add('border-rose-500', 'bg-rose-50', 'shake');
+                    btnB.classList.add('border-rose-500', 'bg-rose-50', 'shake');
+                    document.getElementById('vocab-status').textContent = '❌ No coinciden, prueba otra vez.';
+                    resetStreak();
+                    setTimeout(() => {
+                        btnA.classList.remove('border-indigo-500', 'bg-indigo-50', 'text-indigo-700', 'border-rose-500', 'bg-rose-50', 'shake');
+                        btnB.classList.remove('border-indigo-500', 'bg-indigo-50', 'text-indigo-700', 'border-rose-500', 'bg-rose-50', 'shake');
+                    }, 450);
+                }
+            }
+        }
+
+        // ==============================================
+        // JUEGO 4: INVITACIONES Y SITUACIONES (REDEMITTEL)
+        // ==============================================
+        const redeScenarios = [
+            {
+                tag: 'Saludo y agradecimiento',
+                scenario: 'Recibes una invitación por correo de tu amigo Lucas.',
+                context: '¿Cómo empiezas tu respuesta para saludar y dar las gracias?',
+                options: [
+                    'Lieber Lucas, danke für die Einladung.',
+                    'Lieber Lucas, ich habe leider keine Zeit.',
+                    'Viele Grüße, Lucas.',
+                    'Am Samstag mache ich eine Party.'
+                ],
+                correct: 'Lieber Lucas, danke für die Einladung.',
+                explanation: 'Para empezar una respuesta se saluda con "Liebe/r ...," seguido de "danke für die Einladung."'
+            },
+            {
+                tag: 'Aceptar invitación',
+                scenario: '"Am Samstag mache ich eine Party. Kommst du?"',
+                context: 'Quieres aceptar la invitación con mucho entusiasmo.',
+                options: [
+                    'Ich komme sehr gerne.',
+                    'Ich kann leider nicht kommen.',
+                    'Ich habe leider keine Zeit.',
+                    'Ich will eine Cola haben.'
+                ],
+                correct: 'Ich komme sehr gerne.',
+                explanation: 'Para aceptar una invitación se usa "Ich komme (sehr) gerne." o "Ich bin dabei."'
+            },
+            {
+                tag: 'Aceptar invitación',
+                scenario: 'Un amigo te pregunta si te apuntas al taller de música (die AG).',
+                context: '¿Qué frase significa "¡Me apunto / Cuenta conmigo!"?',
+                options: [
+                    'Ich bin dabei.',
+                    'Ich kann leider nicht kommen.',
+                    'Danke für die Einladung.',
+                    'Ich habe leider keine Zeit.'
+                ],
+                correct: 'Ich bin dabei.',
+                explanation: '"Ich bin dabei." es la expresión coloquial perfecta para decir "Me apunto / Cuenta conmigo".'
+            },
+            {
+                tag: 'Rechazar invitación',
+                scenario: '"Am Samstag mache ich eine Party. Kommst du?"',
+                context: 'Lamentablemente no puedes ir porque ya tienes planes.',
+                options: [
+                    'Ich kann leider nicht kommen.',
+                    'Ich komme sehr gerne.',
+                    'Ich bin dabei.',
+                    'Liebe Grüße!'
+                ],
+                correct: 'Ich kann leider nicht kommen.',
+                explanation: 'Para rechazar educadamente usamos "Ich kann leider nicht kommen." o "Ich habe leider keine Zeit."'
+            },
+            {
+                tag: 'Rechazar invitación',
+                scenario: 'Te invitan al cine esta tarde, pero tienes muchos deberes (Hausaufgaben).',
+                context: '¿Cómo dices "Lamentablemente no tengo tiempo"?',
+                options: [
+                    'Ich habe leider keine Zeit.',
+                    'Ich bin dabei.',
+                    'Ich komme gerne.',
+                    'Ich kann gut tanzen.'
+                ],
+                correct: 'Ich habe leider keine Zeit.',
+                explanation: '"Ich habe leider keine Zeit." significa "Lamentablemente no tengo tiempo".'
+            },
+            {
+                tag: 'Despedida',
+                scenario: 'Ya has terminado tu mensaje de respuesta a la invitación.',
+                context: '¿Cómo te despides cordialmente?',
+                options: [
+                    'Viele / Liebe Grüße, ...',
+                    'Danke für die Einladung.',
+                    'Am Samstag mache ich eine Party.',
+                    'Ich bin dabei.'
+                ],
+                correct: 'Viele / Liebe Grüße, ...',
+                explanation: 'Al final del mensaje se usa "Viele Grüße" o "Liebe Grüße" seguido de tu nombre.'
+            },
+            {
+                tag: 'Educación (Tienda / Restaurante)',
+                scenario: 'Estás en una cafetería y quieres pedir una Coca-Cola.',
+                context: '¿Cuál es la forma educada y correcta de pedirla?',
+                options: [
+                    'Ich möchte eine Cola haben.',
+                    'Ich will eine Cola haben.',
+                    'Ich kann eine Cola haben.',
+                    'Ich bin dabei.'
+                ],
+                correct: 'Ich möchte eine Cola haben.',
+                explanation: 'Recuerda: "Ich will..." suena brusco o maleducado. Para pedir siempre se usa "möchten".'
+            }
+        ];
+
+        let redeIdx = 0;
+
+        function initRede() {
+            redeIdx = 0;
+            renderRede();
+        }
+
+        function renderRede() {
+            const r = redeScenarios[redeIdx];
+            document.getElementById('rede-counter').textContent = `Escenario ${redeIdx + 1} / ${redeScenarios.length}`;
+            document.getElementById('rede-tag').textContent = r.tag;
+            document.getElementById('rede-scenario').textContent = r.scenario;
+            document.getElementById('rede-context').textContent = r.context;
+            document.getElementById('rede-feedback').classList.add('hidden');
+            document.getElementById('rede-next-btn').classList.add('hidden');
+
+            const optsEl = document.getElementById('rede-options');
+            optsEl.innerHTML = '';
+
+            shuffle(r.options).forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = 'w-full p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-rose-400 hover:bg-rose-50/40 text-left font-bold text-slate-800 transition-all text-base';
+                btn.textContent = opt;
+                btn.onclick = () => selectRedeOption(btn, opt, r);
+                optsEl.appendChild(btn);
+            });
+        }
+
+        function selectRedeOption(clickedBtn, chosen, r) {
+            const allBtns = document.querySelectorAll('#rede-options button');
+            allBtns.forEach(b => b.disabled = true);
+
+            const fb = document.getElementById('rede-feedback');
+            fb.classList.remove('hidden');
+
+            if (chosen === r.correct) {
+                clickedBtn.className = 'w-full p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-50 text-left font-bold text-emerald-800 text-base pop';
+                fb.className = 'rounded-2xl p-4 mb-5 text-sm leading-relaxed bg-emerald-50 border border-emerald-200 text-emerald-900';
+                fb.innerHTML = `<strong>✅ ¡Muy bien! (+10 pts)</strong><br>${r.explanation}`;
+                addPoint(10);
+            } else {
+                clickedBtn.className = 'w-full p-4 rounded-2xl border-2 border-rose-500 bg-rose-50 text-left font-bold text-rose-800 text-base shake';
+                allBtns.forEach(b => {
+                    if (b.textContent === r.correct) {
+                        b.className = 'w-full p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-50 text-left font-bold text-emerald-800 text-base';
+                    }
+                });
+                fb.className = 'rounded-2xl p-4 mb-5 text-sm leading-relaxed bg-rose-50 border border-rose-200 text-rose-900';
+                fb.innerHTML = `<strong>❌ No es la opción más adecuada.</strong><br>Correcta: <strong>${r.correct}</strong><br>${r.explanation}`;
+                resetStreak();
+            }
+
+            document.getElementById('rede-next-btn').classList.remove('hidden');
+        }
+
+        function nextRede() {
+            redeIdx = (redeIdx + 1) % redeScenarios.length;
+            renderRede();
+        }
+
+        // ---- INICIALIZACIÓN ----
+        window.addEventListener('DOMContentLoaded', () => {
+            loadState();
+            switchTab('home');
+            initModales();
+            initSatz();
+            setVocabCategory('todas');
+            initRede();
+        });
+    </script>
+</body>
+</html>
